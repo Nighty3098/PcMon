@@ -1,0 +1,14 @@
+services:
+  pcmon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pcmon_service
+    restart: always
+    volumes:
+      - /:/host:ro,rslave
+    environment:
+      - HOST_ROOT=/host
+    pid: host
+    network_mode: host
+    read_only: true
